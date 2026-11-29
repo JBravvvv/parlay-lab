@@ -1,6 +1,6 @@
 "use client";
 
-import { AskClaudeProject, AskClaudeUsage } from "@/components/anytime/AskClaude";
+import { AskClaudeUsage } from "@/components/anytime/AskClaude";
 import { AskClaudePair } from "@/components/anytime/AskClaudeInline";
 import { useEffect, useState } from "react";
 import {useVerticalDensity} from "@/lib/vertical-density";
@@ -490,7 +490,6 @@ export default function SettingsPage() {
             <AskClaudeUsage />
           </Row>
           <AskClaudePair />
-          <AskClaudeProject />
         </Panel>
 
         <Panel title="Engine v2 — data spine (Statcast priors)">

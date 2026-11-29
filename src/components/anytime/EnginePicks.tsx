@@ -7,8 +7,8 @@ import { Panel } from "@/components/ui/Panel";
 import { getSyncKey } from "@/lib/ledgerSync";
 import type { LedgerRow } from "@/lib/anytime/ledger";
 import { PairMark, TeamMark } from "@/components/cfb/TeamMark";
-import { AskClaude } from "@/components/anytime/AskClaude";
-import { cardPrompt } from "@/lib/ask-claude";
+import { AskClaudeInline } from "@/components/anytime/AskClaudeInline";
+import { cardQuestion } from "@/lib/ask-mailbox";
 import { UNIT_TEXT, cardDays, engineCard, isCardPath, isCardSport, type CardPick, type CardSport, type EngineCard } from "@/lib/anytime/card";
 import { fallbackAbbr, pickMark, type MarksById } from "@/lib/anytime/marks";
 import { ago } from "@/lib/anytime/view";
@@ -174,7 +174,7 @@ export function EnginePicksView({ sport, load, now, marks = null, onRefresh }: {
             ))}
             {card.open > 0 && (
               <div className="mt-2 px-1">
-                <AskClaude label="Ask Claude about these picks" prompt={cardPrompt(name, card.days.flatMap((d) => d.picks), card.atRiskText)} />
+                <AskClaudeInline label="Ask Claude about these picks" build={(note) => cardQuestion({ desk: name, picks: card.days.flatMap((d) => d.picks), note })} />
               </div>
             )}
             {card.settled.length > 0 && (

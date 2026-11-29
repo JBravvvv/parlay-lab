@@ -6,7 +6,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { AskClaudeInline, AskClaudePair } from "@/components/anytime/AskClaudeInline";
 import { buildPool } from "@/components/props/mlb-gen-pool";
 import {
-  ASK_OPTIONS_SENT, ASK_SUMMARY_MAX, ASK_TTL_S, askStatusText, cleanAnswer, cleanPairCode, cleanQuestion, pairCodeOf, seatAnswer, starterMessage, ticketQuestion,
+  ASK_OPTIONS_SENT, ASK_SUMMARY_MAX, ASK_TTL_S, askStatusText, cardQuestion, cleanAnswer, cleanPairCode, cleanQuestion, pairCodeOf, seatAnswer, starterMessage, ticketQuestion,
 } from "@/lib/ask-mailbox";
 import { awaitAnswer, readPairCode, savePairCode, sendQuestion } from "@/lib/ask-mailbox-client";
 import { generate, openOptions, specSeed, type GenSpec } from "@/lib/parlay-gen";
@@ -255,11 +255,21 @@ describe("what the page says and shows", () => {
     expect(askStatusText({ kind: "answered", seated: 0, refused: 2, summary: "s" })).toContain("no longer on the board");
     expect(askStatusText({ kind: "waiting", since: 0 })).toBe("Claude is choosing…");
   });
-  it("on a device that is not paired the button is the plain link to Claude", () => {
-    const html = renderToStaticMarkup(createElement(AskClaudeInline, { label: "Ask Claude to pick", build: () => null, fallbackPrompt: "My question" }));
-    expect(html).toContain('data-ask-claude="new"');
-    expect(html).toContain("https://claude.ai/new?q=My%20question");
-    expect(html).not.toContain('data-ask-claude="inline"');
+  it("the button opens a chat inside the app and never links out to Claude (Josh, 2026-11-29)", () => {
+    const html = renderToStaticMarkup(createElement(AskClaudeInline, { label: "Ask Claude to pick", build: () => null }));
+    expect(html).toContain('data-ask-claude="chat"');
+    expect(html).toContain('aria-controls="ask-claude-chat"');
+    expect(html).not.toContain("claude.ai");
+    for (const f of ["src/components/anytime/AskClaudeInline.tsx", "src/components/anytime/EnginePicks.tsx", "src/components/props/GenOptions.tsx"]) {
+      expect(read(f), f).not.toMatch(/claude\.ai|target="_blank"|AskClaudeLink|from "\.\/AskClaude"|anytime\/AskClaude"/);
+    }
+    expect(read("src/components/anytime/AskClaudeInline.tsx")).toContain('href="/settings"');
+  });
+  it("the card's question is words only: the open picks and what was typed", () => {
+    const q = cardQuestion({ desk: "NFL", note: "which is riskiest?", picks: [{ selection: "Colts -3", event: "IND @ TEN", kickoff: "10:00 AM", price: "-110", bookName: "DraftKings", bet: "$215", ev: "+3.1%" }] });
+    expect(q).toMatchObject({ kind: "read", desk: "NFL", open: 0, options: [], note: "which is riskiest?" });
+    expect(q?.have[0]).toContain("Colts -3 (IND @ TEN, 10:00 AM PT) at -110 on DraftKings. Bet $215.");
+    expect(cardQuestion({ desk: "NFL", note: "", picks: [] })).toBeNull();
   });
   it("Settings offers to make a code and says when it answers", () => {
     const html = renderToStaticMarkup(createElement(AskClaudePair));

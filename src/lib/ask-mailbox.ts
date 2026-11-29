@@ -141,6 +141,16 @@ export function ticketQuestion<P>(a: { desk: string; pool: GenPool<P>; spec: Gen
   });
 }
 
+/** the card's question: the open locked picks, words only (no picks are chosen) */
+export function cardQuestion(a: { desk: string; picks: readonly { selection: string; event: string; kickoff: string; price: string; bookName: string; bet: string; ev: string }[]; note: string }): AskQuestion | null {
+  return cleanQuestion({
+    kind: "read",
+    desk: a.desk,
+    have: a.picks.slice(0, 30).map((p) => `${p.selection} (${p.event}, ${p.kickoff} PT) at ${p.price} on ${p.bookName}. Bet ${p.bet}. App's estimated edge: ${p.ev}.`),
+    note: a.note,
+  });
+}
+
 /* -------------------------------------------------------------- seating the answer */
 
 export type Seated = { pinned: (string | null)[]; seated: string[]; refused: string[] };

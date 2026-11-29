@@ -160,11 +160,11 @@ describe("the button", () => {
 
 describe("where it is mounted", () => {
   it("on the Locked picks block, in the builder's possible-picks fold, and as a count in Settings", () => {
-    expect(read("src/components/anytime/EnginePicks.tsx")).toContain('<AskClaude label="Ask Claude about these picks" prompt={cardPrompt(name, card.days.flatMap((d) => d.picks), card.atRiskText)} />');
-    expect(read("src/components/props/GenOptions.tsx")).toContain("<AskClaude label=");
+    expect(read("src/components/anytime/EnginePicks.tsx")).toContain('<AskClaudeInline label="Ask Claude about these picks"');
+    expect(read("src/components/props/GenOptions.tsx")).toContain("<AskClaudeInline label=");
     expect(read("src/components/props/GenSheet.tsx")).not.toContain("AskClaude");
     expect(read("app/settings/page.tsx")).toContain("<AskClaudeUsage />");
-    expect(read("app/settings/page.tsx")).toContain("<AskClaudeProject />");
+    expect(read("app/settings/page.tsx")).not.toContain("<AskClaudeProject />");
   });
 
   it("the builder's question carries the real ticket, its locks and the real possible picks", () => {
@@ -177,15 +177,11 @@ describe("where it is mounted", () => {
     const locked: GenSpec = { ...spec, pinned: [legs[0].id, legs[1].id, legs[2].id, null] };
     const o = openOptions(pool, locked);
     const out = renderToStaticMarkup(createElement(GenOptions, { pool, spec: locked, ticketIds: legs.map((l) => l.id), ticket: legs, renderMark: () => null } as Parameters<typeof GenOptions>[0]));
-    const href = /href="(https:\/\/claude\.ai\/new\?q=[^"]+)"/.exec(out)?.[1].replace(/&amp;/g, "&");
-    expect(href).toBeTruthy();
-    const q = new URL(href!).searchParams.get("q")!;
-    expect(q).toContain("My parlay has 4 legs:");
-    expect((q.match(/\[LOCKED\]/g) ?? []).length).toBe(3);
-    expect(q).toContain(`1. [LOCKED] ${legs[0].label}, ${legs[0].sub}`);
-    expect(q).toContain(`4. ${legs[3].label}, ${legs[3].sub}`);
-    expect(q).toContain(`${o.legs.length} pick${o.legs.length === 1 ? "" : "s"} could fill my 1 open slot`);
-    expect(out).toContain("Ask Claude which pick to take");
+    /* 2026-11-29: the builder's button is the in-app chat now; the question is built by ticketQuestion (tests/ask-mailbox.test.tsx) */
+    expect(out).not.toContain("claude.ai");
+    expect(out).toContain('data-ask-claude="chat"');
+    expect(out).toContain("Ask Claude for the last pick");
+    expect(o.open).toBe(1);
   });
 });
 
