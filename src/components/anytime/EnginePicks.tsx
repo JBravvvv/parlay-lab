@@ -214,7 +214,9 @@ export function EnginePicksView({ sport, load, now, marks = null, onRefresh, her
 }
 
 /** The block for one desk: reads on mount, when the app returns to the front, and on a tap. */
-export function EnginePicks({ sport, hero = false }: { sport: CardSport; hero?: boolean }) {
+export function EnginePicks({ sport }: { sport: CardSport }) {
+  /* sticker look: The Card page leads with the card's own counts as its headline */
+  const hero = (usePathname() ?? "").startsWith("/builder");
   const [load, setLoad] = useState<Load>({ kind: "loading" });
   const [now, setNow] = useState(() => Date.now());
   const read = useCallback(async () => {
@@ -252,5 +254,5 @@ export function EngineCardSlot() {
   const sport = useSport();
   const pathname = usePathname();
   if (!isCardPath(pathname) || !isCardSport(sport) || isArchived(sport)) return null;
-  return <EnginePicks key={sport} sport={sport} hero={pathname.startsWith("/builder")} />;
+  return <EnginePicks key={sport} sport={sport} />;
 }

@@ -737,11 +737,11 @@ html.sk .pl-grade {
   border: 2px solid var(--ink); border-radius: 8px; background: var(--cell);
   transform: rotate(-6deg); box-shadow: none;
 }
-html.sk .pl-grade[data-grade="S"] { background: var(--sun); }
-html.sk .pl-grade[data-grade="A"] { background: var(--coral); }
-html.sk .pl-grade[data-grade="B"] { background: var(--sky); }
-html.sk .pl-grade[data-grade="C"] { background: var(--tang); }
-html.sk .pl-grade[data-grade="D"], html.sk .pl-grade[data-grade="F"] { background: var(--pap-2); }
+html.sk .pl-grade[data-pl-grade="S"] { background: var(--sun); }
+html.sk .pl-grade[data-pl-grade="A"] { background: var(--coral); }
+html.sk .pl-grade[data-pl-grade="B"] { background: var(--sky); }
+html.sk .pl-grade[data-pl-grade="C"] { background: var(--tang); }
+html.sk .pl-grade[data-pl-grade="D"], html.sk .pl-grade[data-pl-grade="F"] { background: var(--pap-2); }
 html.sk .pl-ev { border: 2px solid var(--ink); color: var(--ink); font-weight: 800; background: var(--cell); }
 html.sk .pl-ev[data-ev="pos"] { background: var(--sky); }
 html.sk .pl-ev[data-ev="neg"] { background: color-mix(in srgb, var(--coral) 45%, var(--cell)); }
