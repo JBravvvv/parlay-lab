@@ -47,7 +47,7 @@ export async function sendQuestion(q: AskQuestion, a: { sync: string; code: stri
   }
 }
 
-export type Answer = { legIds: string[]; summary: string };
+export type Answer = { legIds: string[]; summary: string; text?: string };
 
 /** ask for the answer until it is there or the wait runs out; null = Claude did not answer in time */
 export async function awaitAnswer(id: string, a: {
@@ -61,10 +61,11 @@ export async function awaitAnswer(id: string, a: {
     try {
       const r = await (a.fetcher ?? fetch)(`/api/ask?id=${encodeURIComponent(id)}`, { headers: { "x-pl-sync": a.sync }, cache: "no-store" });
       if (r.status === 401) return null;
-      const j = (await r.json()) as { answer?: { legIds?: unknown; summary?: unknown } | null };
+      const j = (await r.json()) as { answer?: { legIds?: unknown; summary?: unknown; text?: unknown } | null };
       const ans = j.answer;
       if (ans && typeof ans.summary === "string") {
-        return { legIds: Array.isArray(ans.legIds) ? ans.legIds.filter((x): x is string => typeof x === "string") : [], summary: ans.summary };
+        const legIds = Array.isArray(ans.legIds) ? ans.legIds.filter((x): x is string => typeof x === "string") : [];
+        return typeof ans.text === "string" && ans.text ? { legIds, summary: ans.summary, text: ans.text } : { legIds, summary: ans.summary };
       }
     } catch {
       /* a dropped poll is not an answer: keep waiting */

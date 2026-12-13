@@ -164,6 +164,9 @@ export function AskClaudePair() {
       <p className="text-[11.5px] leading-snug text-muted">
         Answers inside Parlay Lab: pair this app with one Claude chat on your Mac. Ask Claude then sends the question there and puts Claude's picks straight on the page. It answers only while that chat is open and your Mac is awake.
       </p>
+      <p className="text-[11.5px] leading-snug text-muted" data-ask-chat-pair-note>
+        The Ask Claude button on every page uses the same code. To have the chat that built Parlay Lab answer it, make a code here, tap "Copy code for another device" and paste the code into that chat once.
+      </p>
       <p className="text-[11.5px] font-semibold text-text">{code ? "Paired on this device." : "Not paired on this device yet."}</p>
       <div className="flex flex-wrap items-center gap-2">
         {!code && <button type="button" onClick={create} className="press h-10 rounded-[10px] border border-[#d97757]/50 bg-[#d97757]/10 px-3 text-[12px] font-bold text-text">Make a pairing code</button>}

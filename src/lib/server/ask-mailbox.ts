@@ -1,5 +1,5 @@
 import { createHash, randomBytes } from "node:crypto";
-import { ASK_TTL_S, cleanAnswer, cleanPairCode, cleanQuestion, type AskAnswer, type StoredQuestion } from "@/lib/ask-mailbox";
+import { ASK_CHAT_TTL_S, ASK_TTL_S, cleanAnswer, cleanPairCode, cleanQuestion, type AskAnswer, type StoredQuestion } from "@/lib/ask-mailbox";
 
 /**
  * The Ask Claude mailbox (see src/lib/ask-mailbox.ts for the whole design). Four small handlers
@@ -59,8 +59,9 @@ export async function handleAsk(a: AskAccess, body: unknown, kv: AskKv, now: num
   const id = newId();
   const box = boxOf(code);
   const stored: StoredQuestion = { ...q, id, at: now };
-  await kv.setEx(ownerKey(id), box, ASK_TTL_S);
-  await kv.setEx(qKey(box), JSON.stringify(stored), ASK_TTL_S);
+  const ttl = q.kind === "chat" ? ASK_CHAT_TTL_S : ASK_TTL_S;
+  await kv.setEx(ownerKey(id), box, ttl);
+  await kv.setEx(qKey(box), JSON.stringify(stored), ttl);
   return out(200, { ok: true, id });
 }
 
@@ -70,7 +71,7 @@ export async function handleRead(a: AskAccess, id: string | null, kv: AskKv): Pr
   if (!a.synced) return out(401, { ok: false, error: "sync" });
   if (!id || !/^[a-f0-9]{16,64}$/.test(id)) return out(400, { ok: false, error: "id" });
   const ans = parse<AskAnswer>(await kv.get(aKey(id)));
-  return out(200, { ok: true, answer: ans ? { id: ans.id, legIds: ans.legIds, summary: ans.summary, at: ans.at } : null });
+  return out(200, { ok: true, answer: ans ? { id: ans.id, legIds: ans.legIds, summary: ans.summary, at: ans.at, ...(ans.text ? { text: ans.text } : {}) } : null });
 }
 
 /** the answering chat takes the waiting question, once */
@@ -90,6 +91,6 @@ export async function handleAnswer(a: AskAccess, body: unknown, kv: AskKv, now: 
   const ans = cleanAnswer(body, now);
   if (!ans) return out(400, { ok: false, error: "answer" });
   if ((await kv.get(ownerKey(ans.id))) !== boxOf(code)) return out(404, { ok: false, error: "unknown-question" });
-  await kv.setEx(aKey(ans.id), JSON.stringify(ans), ASK_TTL_S);
+  await kv.setEx(aKey(ans.id), JSON.stringify(ans), ans.text ? ASK_CHAT_TTL_S : ASK_TTL_S);
   return out(200, { ok: true });
 }

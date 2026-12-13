@@ -56,9 +56,20 @@ export const ASK_SUMMARY_MAX = 700;
 export const ASK_PICKS_MAX = 20;
 
 export type AskOption = { id: string; line: string };
+/* THE CHAT ON EVERY PAGE (2026-12-13, Josh: "It should open a text message like feature box in the app to answer
+   my questions instead of taking me out of the app ... ping directly back to this chat"). A third kind of question,
+   free words, sent through the same mailbox; its own limits, so nothing above changes. The chat that built the app
+   collects it on Josh's Mac and answers in words. */
+export const ASK_CHAT_TEXT_MAX = 1200;
+export const ASK_CHAT_SCREEN_MAX = 2500;
+export const ASK_CHAT_ANSWER_MAX = 3000;
+/** a chat question and its answer wait this long: the answering chat may be in the middle of other work */
+export const ASK_CHAT_TTL_S = 1800;
+export const ASK_CHAT_WAIT_MS = 300_000;
+
 export type AskQuestion = {
-  /** "ticket": pick from `options` for the open slots. "read": no picks wanted, words only. */
-  kind: "ticket" | "read";
+  /** "ticket": pick from `options` for the open slots. "read": no picks wanted, words only. "chat": a typed question, answered in words. */
+  kind: "ticket" | "read" | "chat";
   /** the desk it came from, in words */
   desk: string;
   /** what is already on the ticket or the card, one line each */
@@ -69,9 +80,12 @@ export type AskQuestion = {
   open: number;
   /** what the owner typed, if anything */
   note: string;
+  /** chat only: the page the question was asked from, and the words on it at that moment */
+  page?: string;
+  screen?: string;
 };
 export type StoredQuestion = AskQuestion & { id: string; at: number };
-export type AskAnswer = { id: string; legIds: string[]; summary: string; at: number };
+export type AskAnswer = { id: string; legIds: string[]; summary: string; at: number; /** chat only: the whole answer */ text?: string };
 
 const str = (v: unknown, max: number): string => (typeof v === "string" ? v.replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, " ").trim().slice(0, max) : "");
 const lines = (v: unknown, most: number): string[] => (Array.isArray(v) ? v.slice(0, most).map((x) => str(x, ASK_LINE_MAX)).filter(Boolean) : []);
@@ -80,8 +94,13 @@ const lines = (v: unknown, most: number): string[] => (Array.isArray(v) ? v.slic
 export function cleanQuestion(body: unknown): AskQuestion | null {
   if (!body || typeof body !== "object") return null;
   const b = body as Record<string, unknown>;
-  const kind = b.kind === "ticket" ? "ticket" : b.kind === "read" ? "read" : null;
+  const kind = b.kind === "ticket" ? "ticket" : b.kind === "read" ? "read" : b.kind === "chat" ? "chat" : null;
   if (!kind) return null;
+  if (kind === "chat") {
+    const note = str(b.note, ASK_CHAT_TEXT_MAX);
+    if (!note) return null;
+    return { kind, desk: str(b.desk, 40) || "Parlay Lab", have: [], options: [], open: 0, note, page: str(b.page, 80), screen: str(b.screen, ASK_CHAT_SCREEN_MAX) };
+  }
   const options: AskOption[] = [];
   const seen = new Set<string>();
   if (kind === "ticket" && Array.isArray(b.options)) {
@@ -105,10 +124,11 @@ export function cleanAnswer(body: unknown, now: number): AskAnswer | null {
   if (!body || typeof body !== "object") return null;
   const b = body as Record<string, unknown>;
   const id = str(b.id, 64);
-  const summary = str(b.summary, ASK_SUMMARY_MAX);
+  const text = str(b.text, ASK_CHAT_ANSWER_MAX);
+  const summary = str(b.summary, ASK_SUMMARY_MAX) || text.slice(0, ASK_SUMMARY_MAX);
   if (!/^[a-f0-9]{16,64}$/.test(id) || !summary) return null;
   const legIds = Array.isArray(b.legIds) ? [...new Set(b.legIds.slice(0, ASK_PICKS_MAX).map((x) => str(x, ASK_ID_MAX)).filter(Boolean))] : [];
-  return { id, legIds, summary, at: now };
+  return text ? { id, legIds, summary, at: now, text } : { id, legIds, summary, at: now };
 }
 
 /* ---------------------------------------------------------- the builder's question */
@@ -149,6 +169,11 @@ export function cardQuestion(a: { desk: string; picks: readonly { selection: str
     have: a.picks.slice(0, 30).map((p) => `${p.selection} (${p.event}, ${p.kickoff} PT) at ${p.price} on ${p.bookName}. Bet ${p.bet}. App's estimated edge: ${p.ev}.`),
     note: a.note,
   });
+}
+
+/** the page-level chat's question: what was typed, where, and the words on the page; null when nothing was typed */
+export function chatQuestion(a: { desk: string; page: string; screen: string; text: string }): AskQuestion | null {
+  return cleanQuestion({ kind: "chat", desk: a.desk, page: a.page, screen: a.screen.replace(/\n{3,}/g, "\n\n"), note: a.text });
 }
 
 /* -------------------------------------------------------------- seating the answer */
