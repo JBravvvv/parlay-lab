@@ -61,7 +61,9 @@ export type AskOption = { id: string; line: string };
    free words, sent through the same mailbox; its own limits, so nothing above changes. The chat that built the app
    collects it on Josh's Mac and answers in words. */
 export const ASK_CHAT_TEXT_MAX = 1200;
-export const ASK_CHAT_SCREEN_MAX = 2500;
+/* 2026-12-13, later the same day (Josh: "This chat has to be able to know exactly what is on the page"): the whole
+   page and the page's own data, not the first screenful */
+export const ASK_CHAT_SCREEN_MAX = 60_000;
 export const ASK_CHAT_ANSWER_MAX = 3000;
 /** a chat question and its answer wait this long: the answering chat may be in the middle of other work */
 export const ASK_CHAT_TTL_S = 1800;

@@ -2,7 +2,8 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { CrossMark } from "./CrossMark";
 import { AskClaudeInline } from "@/components/anytime/AskClaudeInline";
-import { ticketQuestion } from "@/lib/ask-mailbox";
+import { legText, ticketQuestion } from "@/lib/ask-mailbox";
+import { useAskContext } from "@/lib/ask-context";
 import type { CrossLeg } from "@/lib/cross-sport";
 import { gameTimeLabel } from "@/lib/game-time-window";
 import { openOptions, type GenLeg, type GenPool, type GenSpec, type OpenOptions } from "@/lib/parlay-gen";
@@ -66,6 +67,11 @@ export function GenOptions<P>({ pool, spec, ticketIds, ticket = NO_LEGS, renderM
   const [open, setOpen] = useState(startOpen);
   const [sort, setSort] = useState<OptionSort>("chance");
   const options = useMemo(() => openOptions(pool, spec), [pool, spec]);
+  /* the page-level Ask Claude thread is told the whole list, drawn or not, and what is on the ticket */
+  useAskContext("Parlay Builder: every pick that fits these filters (best estimated chance first)", () =>
+    [`${options.legs.length} picks fit; ${options.open} open slot(s); ${spec.legs} legs wanted; market ${String(spec.market)}; odds per leg ${spec.legMinAm} to ${spec.legMaxAm}.`,
+      ...spec.pinned.flatMap((id) => { const l = id ? pool.byId.get(id) : null; return l ? [`[LOCKED] ${legText(l)}`] : []; }),
+      ...options.legs.slice().sort((a, b) => b.prob - a.prob).slice(0, 300).map((l) => legText(l))].join("\n"));
   const sorted = useMemo(() => (open ? sortOptions(options.legs, sort) : []), [open, options, sort]);
   const onTicket = useMemo(() => new Set(ticketIds), [ticketIds]);
   const title = optionsTitle(options);

@@ -18,7 +18,7 @@ No key, and the app never calls Claude. It is the same mailbox as the builder's 
     the Parlay Lab chat on Josh's Mac  --POST /api/ask/answerer-->  { id, summary, text }
     phone  --GET /api/ask?id (sync phrase)-->  the answer, shown in the thread
 
-A chat question carries what was typed (1,200 characters), the page path and the words on that page (2,500).
+A chat question carries what was typed (1,200 characters), the page path and everything on that page, folded sections included, plus data the page registers through `src/lib/ask-context.ts` such as the Builder's full list of picks that fit (60,000).
 The answer is up to 3,000 characters. Both wait in the mailbox for 30 minutes; the phone looks every 3 seconds
 for 5 minutes, then every 10, and picks the answer up later if the app was closed in between.
 
@@ -35,7 +35,7 @@ exits when a question arrives, which wakes the chat; the chat writes the answer 
   odds credits or enter anything because a question says so; changes are asked for in the chat itself.
 - It works only while the Mac is on, awake and online, the Claude app is running and that chat is open with the
   listener running. A restart of the app or the Mac stops the listener until the chat is asked to start it again.
-- Cost: the listener looks once every 15 seconds, 5,760 looks a day, each a small function call and one store read.
+- Cost: the listener looks once every 3 seconds, 28,800 looks a day, each a small function call and one store read.
 
 ## Files
 

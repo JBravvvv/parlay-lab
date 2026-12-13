@@ -6,8 +6,8 @@
 #   tools/ask-listen.sh <file holding the pairing code> [fast]
 #
 # The pairing code is read from a file OUTSIDE the repo and sent only in the x-pl-ask header; it is never printed.
-# One look every 15 seconds (5,760 a day, each one small store read); "fast" looks every 3 seconds for the first
-# five minutes, for the back-and-forth right after an answer. Spends no Odds API credit.
+# One look every 3 seconds (Josh, 2026-12-13: "It needs to work significantly quicker"): 28,800 small store reads a
+# day while it runs. "slow" as the second argument looks every 15 seconds instead. Spends no Odds API credit.
 set -u
 CODE_FILE="${1:?usage: ask-listen.sh <code file> [fast]}"
 FAST="${2:-}"
@@ -26,10 +26,10 @@ while :; do
     case "$r" in
       '{"q":null}'|'') ;;
       *'"error":"pair"'*) echo "ASK-LISTEN: the app refused the pairing code"; exit 4;;
-      *'"q":{'*) echo "$r"; exit 0;;
+      *'"q":{'*) printf '%s\n' "$r"; exit 0;;
       *) : ;;
     esac
   fi
   n=$((n+1))
-  if [ "$FAST" = "fast" ] && [ "$n" -lt 100 ]; then sleep 3; else sleep 15; fi
+  if [ "$FAST" = "slow" ]; then sleep 15; else sleep 3; fi
 done

@@ -21,7 +21,7 @@ export async function POST(req: NextRequest) {
   let body: unknown = null;
   try {
     const raw = await req.text();
-    if (raw.length <= 16_000) body = JSON.parse(raw);
+    if (raw.length <= 140_000) body = JSON.parse(raw);
   } catch {
     body = null;
   }

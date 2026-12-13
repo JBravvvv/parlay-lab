@@ -6,6 +6,7 @@ import { ASK_CHAT_TEXT_MAX, ASK_CHAT_TTL_S, ASK_CHAT_WAIT_MS, ASK_PAIR_KEY, chat
 import { awaitAnswer, readPairCode, sendQuestion } from "@/lib/ask-mailbox-client";
 import { bumpAskUsage } from "@/lib/ask-claude";
 import { getSyncKey } from "@/lib/ledgerSync";
+import { askContextText, pageText } from "@/lib/ask-context";
 import { SPORT_META, useSport } from "@/lib/sport";
 
 /**
@@ -63,8 +64,8 @@ export function readPending(raw: string | null | undefined, now: number): Pendin
 /** the words on the page being looked at, for context; the chat box itself is left out */
 function screenText(): string {
   try {
-    const main = document.querySelector("main") ?? document.body;
-    return (main as HTMLElement).innerText.replace(/[ \t]+\n/g, "\n").trim();
+    const data = askContextText();
+    return [data, "## Everything on the page\n" + pageText(document.querySelector("main") ?? document.body)].filter(Boolean).join("\n\n");
   } catch {
     return "";
   }
