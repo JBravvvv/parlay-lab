@@ -10,7 +10,8 @@ export function EvBadge({ ev, className = "" }: { ev: number; className?: string
         : "text-muted border-line-2 bg-surface-2";
   return (
     <span
-      className={`num inline-flex items-center rounded-(--radius-chip) border px-1.5 py-0.5 text-[11px] font-semibold ${tone} ${className}`}
+      data-ev={ev > 0 ? "pos" : ev < 0 ? "neg" : "zero"}
+      className={`pl-ev num inline-flex items-center rounded-(--radius-chip) border px-1.5 py-0.5 text-[11px] font-semibold ${tone} ${className}`}
     >
       {fmtEv(ev)}
     </span>

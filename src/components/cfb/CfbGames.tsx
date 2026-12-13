@@ -19,6 +19,8 @@ import { railLabel } from "@/lib/games";
 import { CfbGameCard, timeLabelPT } from "./CfbGameCard";
 import { findGameSplits } from "@/lib/splits";
 import { useSplits } from "@/lib/use-splits";
+import { StickerHero, countWord, plural } from "@/components/sticker/StickerHero";
+import { isH1Market } from "@/lib/cfb/markets";
 
 /**
  * CFB GAMES (INSTRUCTION 38, 2026-09-05): the schedule-and-scores view for a Pacific date —
@@ -124,8 +126,44 @@ export function CfbGames() {
 
   const loading = bankroll == null || (q.isPending && !shownSlate);
 
+  /* sticker look (2026-12-12): the page's own numbers as a headline — games still to play, the +EV sides the cards
+     already list at the selected book (same rule as CfbGameCard's edge list), and the first kickoff still ahead */
+  const hero = useMemo(() => {
+    const open = games.filter((g) => g.status === "upcoming" || g.status === "live");
+    const edgeCount = (g: CfbGame) => g.rows.filter((r) => !isH1Market(r.market) && (r.evCz ?? -1) > 0).length;
+    const edges = open.reduce((n, g) => n + edgeCount(g), 0);
+    const first = games.filter((g) => g.status === "upcoming").map((g) => g.start).sort()[0];
+    return { edges, edgeGames: open.filter((g) => edgeCount(g) > 0).length, first: first ? timeLabelPT(first) : null };
+  }, [games]);
+
   return (
     <div className="space-y-5">
+      <StickerHero
+        eyebrow={`${date === today ? "Today" : railLabel(date)} · ${L.short}`}
+        headline={
+          loading
+            ? `${L.short} games.`
+            : games.length === 0
+              ? `No ${L.short} games.`
+              : counts.upcoming + counts.live === 0
+                ? `${countWord(counts.final)} ${plural(counts.final, "final")}. All done.`
+                : `${countWord(counts.upcoming + counts.live)} ${plural(counts.upcoming + counts.live, "game")} to go. ${countWord(hero.edges)} ${plural(hero.edges, "edge")}.`
+        }
+        tiles={
+          loading || games.length === 0
+            ? undefined
+            : [
+                { value: counts.live > 0 ? `${counts.live} live` : counts.upcoming, label: counts.live > 0 ? `${counts.upcoming} upcoming` : "upcoming" },
+                { value: hero.edges, label: `${plural(hero.edges, "edge")} at ${selectedBook}` },
+                { value: hero.first ?? "—", label: hero.first ? "next kick, PT" : `${counts.final} final` },
+              ]
+        }
+        marquee={
+          !loading && hero.edges > 0
+            ? [`${hero.edges} ${plural(hero.edges, "edge")} in ${hero.edgeGames} ${plural(hero.edgeGames, "game")}`, "Tap a price to add it", `Prices at ${selectedBook}`]
+            : undefined
+        }
+      />
       <div className="flex items-center justify-between gap-2">
         <div className="min-w-0 flex-1">
           <DateRail dates={rail} date={date} today={today} onPick={pick} />

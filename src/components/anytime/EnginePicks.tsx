@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { StickerHero, countWord, plural } from "@/components/sticker/StickerHero";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Panel } from "@/components/ui/Panel";
@@ -9,7 +10,7 @@ import type { LedgerRow } from "@/lib/anytime/ledger";
 import { PairMark, TeamMark } from "@/components/cfb/TeamMark";
 import { AskClaudeInline } from "@/components/anytime/AskClaudeInline";
 import { cardQuestion } from "@/lib/ask-mailbox";
-import { UNIT_TEXT, cardDays, engineCard, isCardPath, isCardSport, type CardPick, type CardSport, type EngineCard } from "@/lib/anytime/card";
+import { MAX_BET_DOLLARS, UNIT_TEXT, cardDays, engineCard, isCardPath, isCardSport, type CardPick, type CardSport, type EngineCard } from "@/lib/anytime/card";
 import { fallbackAbbr, pickMark, type MarksById } from "@/lib/anytime/marks";
 import { ago } from "@/lib/anytime/view";
 import { SPORT_META, isArchived, useSport } from "@/lib/sport";
@@ -117,12 +118,21 @@ function PickCard({ p, now, marks }: { p: CardPick; now: number; marks: MarksByI
 
 const LIST = "grid gap-2 md:grid-cols-2";
 
-export function EnginePicksView({ sport, load, now, marks = null, onRefresh }: { sport: CardSport; load: Load; now: number; marks?: MarksById | null; onRefresh?: () => void }) {
+export function EnginePicksView({ sport, load, now, marks = null, onRefresh, hero = false }: { sport: CardSport; load: Load; now: number; marks?: MarksById | null; onRefresh?: () => void; /** sticker look: the card's own counts as the page headline (The Card page only) */ hero?: boolean }) {
   const name = SPORT_META[sport].short;
   const card: EngineCard | null = load.kind === "ready" ? engineCard(load.rows, sport, now) : null;
   const title = card ? `Locked picks · ${name} · ${card.open} open · ${card.atRiskText} staked` : `Locked picks · ${name}`;
   return (
     <div className="mb-3" data-engine-picks={load.kind}>
+      {hero && (
+        <StickerHero
+          className="mb-4"
+          eyebrow={`The Card · ${name}`}
+          headline={card ? (card.open === 0 ? "Nothing locked yet." : `${countWord(card.open)} ${plural(card.open, "bet")} locked. ${card.atRiskText} down.`) : "The Card."}
+          tiles={card ? [{ value: card.open, label: "locked now" }, { value: card.atRiskText, label: "at risk" }, { value: `$${MAX_BET_DOLLARS}`, label: "max bet" }] : undefined}
+          marquee={card && card.open > 0 ? ["Locked picks never change", `${card.open} open`, `${card.atRiskText} at risk`, "New ones lock as they qualify"] : undefined}
+        />
+      )}
       <Panel
         title={title}
         action={
@@ -204,7 +214,7 @@ export function EnginePicksView({ sport, load, now, marks = null, onRefresh }: {
 }
 
 /** The block for one desk: reads on mount, when the app returns to the front, and on a tap. */
-export function EnginePicks({ sport }: { sport: CardSport }) {
+export function EnginePicks({ sport, hero = false }: { sport: CardSport; hero?: boolean }) {
   const [load, setLoad] = useState<Load>({ kind: "loading" });
   const [now, setNow] = useState(() => Date.now());
   const read = useCallback(async () => {
@@ -234,7 +244,7 @@ export function EnginePicks({ sport }: { sport: CardSport }) {
       live = false;
     };
   }, [sport, days]);
-  return <EnginePicksView sport={sport} load={load} now={now} marks={marks} onRefresh={() => void read()} />;
+  return <EnginePicksView sport={sport} load={load} now={now} marks={marks} onRefresh={() => void read()} hero={hero} />;
 }
 
 /** Mounted once above every page: shows the block on a card page (Builder, Ledger) of a live desk, nothing anywhere else. */
@@ -242,5 +252,5 @@ export function EngineCardSlot() {
   const sport = useSport();
   const pathname = usePathname();
   if (!isCardPath(pathname) || !isCardSport(sport) || isArchived(sport)) return null;
-  return <EnginePicks key={sport} sport={sport} />;
+  return <EnginePicks key={sport} sport={sport} hero={pathname.startsWith("/builder")} />;
 }
