@@ -125,6 +125,15 @@ are any, do not copy the whole file back: instead open the file and remove only 
 for `StickerHero`, `sk-only`, `sk-hide`, `pl-pill`, `pl-chip`, `pl-grade`, `pl-ev`, `pl-kelly`, `skin`), using
 the `.txt` copy as the reference for what the classic code looked like.
 
+**Known non-look changes made after the redesign (keep these when restoring):**
+
+- 2026-12-13, `src/components/anytime/EnginePicks.tsx`: the Ledger folds a day's picks on one team into one closed
+  row (`grouped` prop, `PickGroups` import, `const grouped = path.startsWith("/ledger")`). This is a feature, not part
+  of the look, and works in both looks. Its other files (`src/components/anytime/PickGroups.tsx`, `groupPicks` in
+  `src/lib/anytime/card.ts`, `tests/ledger-team-groups.test.tsx`) are not in the restore list; leave them alone. If
+  you copy the classic `EnginePicks.tsx` back whole, the Ledger goes back to one card per pick: re-add those three
+  pieces, or strip only the sticker pieces (`StickerHero`, `hero`) from the current file instead.
+
 ### Step 2 — restore the changed files
 
 With git (preferred — pulls the exact bytes from the tag):

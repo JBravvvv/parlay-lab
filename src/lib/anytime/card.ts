@@ -152,3 +152,34 @@ export function isCardPath(pathname: string): boolean {
 export function cardDays(card: Pick<EngineCard, "days" | "settled">): string[] {
   return [...new Set([...card.days.map((d) => d.date), ...card.settled.map((p) => p.gameDate)])].sort();
 }
+
+/**
+ * ONE ROW PER TEAM ON THE LEDGER (2026-12-13, Josh: "if theres 9 dolphins bets tomorrow they need to all be under
+ * one dolphins dropdown for tomorrow that i can expand to see all of them but starts collapsed").
+ *
+ * The engine may lock the same team many times at different prices; that is its job. The Ledger folds a day's picks
+ * on one team into one row. Keyed on what is stored with the pick (the game and the side), never on a logo lookup
+ * or on name text: a side pick groups with the same side of the same game, and an over or under groups with the
+ * other totals of that game. Order is the day's own order (first pick of each group). Nothing is summed but stakes.
+ */
+export type CardGroup = { key: string; kind: "team" | "total"; name: string; event: string; kickoff: string; picks: CardPick[]; stakeDollars: number; staked: string };
+
+export function groupPicks(picks: readonly CardPick[]): CardGroup[] {
+  const out: CardGroup[] = [];
+  const at = new Map<string, CardGroup>();
+  for (const p of picks) {
+    const team = p.side === "home" || p.side === "away";
+    const key = `${p.gameDate}|${p.gameId ?? p.event}|${team ? p.side : "total"}`;
+    let g = at.get(key);
+    if (!g) {
+      const name = team ? (p.side === "home" ? p.home : p.away) : null;
+      g = { key, kind: team ? "team" : "total", name: name ?? (team ? p.event : `${p.event} total`), event: p.event, kickoff: p.kickoff, picks: [], stakeDollars: 0, staked: whole(0) };
+      at.set(key, g);
+      out.push(g);
+    }
+    g.picks.push(p);
+    g.stakeDollars += p.stakeDollars;
+    g.staked = whole(g.stakeDollars);
+  }
+  return out;
+}

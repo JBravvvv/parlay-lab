@@ -822,3 +822,10 @@ html.sk .desk-content [class*="bg-pos/[0.05]"], html.sk .desk-content [class*="b
 }
 html.sk .desk-content [class*="bg-pos/[0.05]"] > div, html.sk .desk-content [class*="bg-gold/[0.07]"] > div { color: var(--ink); }
 html.sk .desk-content [class*="bg-pos/[0.05]"] > div.text-faint, html.sk .desk-content [class*="bg-gold/[0.07]"] > div.text-faint { color: var(--color-faint); }
+
+/* Ledger: a day's picks on one team, folded into one row (2026-12-13) */
+html.sk [data-engine-group] { background: var(--pap); border: var(--edge); border-radius: 18px; box-shadow: 4px 4px 0 var(--ink); color: var(--ink); }
+html.sk [data-engine-group] > details > summary { color: var(--ink); }
+html.sk [data-engine-group] [data-engine-group-count] { display: inline-block; background: var(--pick, var(--sun)); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 9px; color: var(--ink); }
+html.sk [data-engine-group] > details > ul > [data-engine-pick] { box-shadow: none; }
+html.sk [data-engine-group] [data-engine-group-arrow] { color: var(--ink); }
