@@ -666,3 +666,131 @@ html.sk .sk-sticker {
 
 /* ---- rotate-lock sheet and misc dark leftovers */
 html.sk .rotate-lock { background: var(--field); color: var(--on-field); }
+
+/* ---- sticker hero: eyebrow, headline, three tiles (StickerHero.tsx) */
+html.sk .sk-hero { display: flex; flex-direction: column; gap: 14px; margin-bottom: 6px; }
+html.sk .sk-headline {
+  font-family: var(--sk-display);
+  font-weight: 400;
+  font-size: clamp(34px, 5vw, 46px);
+  line-height: 1.04;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: color-mix(in srgb, var(--pap) 60%, #fff);
+  -webkit-text-stroke: 7px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 4px 4px 0 var(--ink);
+  padding: 2px 6px 6px 3px;
+  margin: 0;
+}
+/* a page with a hero lets the hero carry the title */
+html.sk .desk-content:has([data-sticker-hero]) [data-page-header] h1 { display: none; }
+html.sk .desk-content:has([data-sticker-hero]) [data-page-header] { margin-bottom: 4px; }
+html.sk .sk-tiles {
+  display: grid;
+  background: var(--pap);
+  color: var(--ink);
+  border: var(--edge);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+}
+html.sk .sk-tiles > div { border-left: var(--edge); padding: 12px 6px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0; }
+html.sk .sk-tiles > div:first-child { border-left: 0; }
+html.sk .sk-tiles b { font: 400 19px/1.2 var(--sk-display); white-space: nowrap; padding: 3px 9px; border: 2px solid transparent; font-variant-numeric: tabular-nums; }
+html.sk .sk-tiles > div:nth-child(2) b { border-color: var(--ink); background: var(--pick); }
+html.sk .sk-tiles > div:nth-child(3) b { border-color: var(--ink); border-radius: 999px; background: var(--sun); }
+html.sk:has(main[data-desk-page^="/builder"]) .sk-tiles > div:nth-child(3) b,
+html.sk:has(main[data-desk-page^="/anytime"]) .sk-tiles > div:nth-child(3) b { background: var(--sky); }
+html.sk .sk-tiles span { font-size: 13px; font-weight: 700; color: rgb(21 18 15 / 0.72); line-height: 1.2; }
+@media (max-width: 767px) {
+  html.sk .sk-headline { font-size: 50px; -webkit-text-stroke-width: 9px; text-shadow: 5px 5px 0 var(--ink); }
+  html.sk [data-page-header] h1, html.sk [data-desk-page="/board"] [data-page-header] h1 { font-size: 50px; -webkit-text-stroke-width: 9px; text-shadow: 5px 5px 0 var(--ink); }
+  html.sk .sk-tiles b { font-size: 21px; }
+  html.sk .sk-marquee > div { font-size: 20px; }
+  html.sk .sk-marquee { padding: 12px 0; }
+}
+@media (min-width: 768px) { html.sk .sk-tiles { max-width: 560px; } html.sk .sk-marquee { margin-inline: 0; transform: rotate(-0.6deg); max-width: 100%; border-radius: 6px; } }
+
+/* ---- loose status chips on the field (count chips, desk chips): cream pills */
+html.sk .desk-content .chip-row > span.rounded-full,
+html.sk .desk-content [data-page-header] span.rounded-full {
+  background: var(--pap);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  --color-text: var(--ink);
+  font-weight: 800;
+}
+
+/* ---- football game cards */
+html.sk .desk-content .grid:has(> .football-game-card) { gap: 14px; }
+html.sk .football-game-card [role="rowheader"] img,
+html.sk .football-game-card [data-team-mark] { background: var(--cell); border: 2px solid var(--ink); border-radius: 999px; padding: 3px; box-shadow: 2px 2px 0 var(--ink); }
+html.sk .football-game-card [role="rowheader"] { font-weight: 800; }
+html.sk .game-edges li { background: var(--cell); border: 2px solid var(--ink); border-radius: 12px; }
+html.sk .football-game-card b.text-pos { background: var(--pick); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; padding: 0 5px; margin-right: 4px; display: inline-block; transform: rotate(-2deg); }
+
+/* ---- grade / EV / Kelly chips */
+html.sk .pl-grade {
+  font-family: var(--sk-display); font-weight: 400; color: var(--ink);
+  border: 2px solid var(--ink); border-radius: 8px; background: var(--cell);
+  transform: rotate(-6deg); box-shadow: none;
+}
+html.sk .pl-grade[data-grade="S"] { background: var(--sun); }
+html.sk .pl-grade[data-grade="A"] { background: var(--coral); }
+html.sk .pl-grade[data-grade="B"] { background: var(--sky); }
+html.sk .pl-grade[data-grade="C"] { background: var(--tang); }
+html.sk .pl-grade[data-grade="D"], html.sk .pl-grade[data-grade="F"] { background: var(--pap-2); }
+html.sk .pl-ev { border: 2px solid var(--ink); color: var(--ink); font-weight: 800; background: var(--cell); }
+html.sk .pl-ev[data-ev="pos"] { background: var(--sky); }
+html.sk .pl-ev[data-ev="neg"] { background: color-mix(in srgb, var(--coral) 45%, var(--cell)); }
+html.sk .pl-kelly { border: 2px solid var(--ink); background: var(--cell); }
+
+/* ---- Parlay Builder: the Customize bar, sliders, combined odds, quiet round buttons */
+html.sk button[aria-controls="props-gen-settings"] {
+  background: var(--sky);
+  background-image: none;
+  border: var(--edge);
+  border-radius: 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+  color: var(--ink);
+}
+html.sk button[aria-controls="props-gen-settings"] > span { color: var(--ink); }
+html.sk button[aria-controls="props-gen-settings"] > span span { color: var(--ink); }
+html.sk button[aria-controls="props-gen-settings"] > span:first-child { background: var(--cell); border: 2px solid var(--ink); }
+html.sk button[aria-controls="props-gen-settings"] > span:last-child { background: var(--ink); color: var(--cream); box-shadow: none; }
+html.sk input[type="range"] { accent-color: var(--ink) !important; }
+html.sk .gen-combined-odds, html.sk .gen-combined-odds.text-pos { color: var(--ink); }
+html.sk .desk-content button[class*="rounded-full"][class*="border-white"],
+html.sk .desk-content a[class*="rounded-full"][class*="border-white"] {
+  border: 2px solid var(--ink);
+  background-color: var(--cell);
+  color: var(--ink);
+  font-weight: 800;
+}
+
+/* ---- The Card: one locked pick = one sticker card */
+html.sk [data-engine-pick] {
+  background: var(--cell);
+  border: var(--edge);
+  border-radius: 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+}
+html.sk [data-engine-picks] ul { gap: 14px; padding: 2px 5px 6px 1px; }
+html.sk [data-engine-pick] > div:first-child > div:last-child > div:first-child {
+  font-family: var(--sk-display); font-weight: 400; color: var(--ink);
+  background: var(--pick); border: 2px solid var(--ink); border-radius: 10px; padding: 4px 9px; transform: rotate(-3deg); display: inline-block;
+}
+html.sk [data-engine-pick] > div:first-child > div:nth-child(2) > div:first-child { font-size: 17px; font-weight: 800; }
+html.sk [data-engine-bet] { background: var(--pap); border: 2px solid var(--ink); border-radius: 12px; }
+html.sk [data-engine-bet] > div:first-child > span { font-family: var(--sk-display); font-weight: 400; font-size: 20px; }
+html.sk [data-engine-pick] > div:last-child > span { border: 2px solid var(--ink); background: var(--pap); color: var(--ink); font-weight: 800; }
+html.sk [data-engine-pick] > div:last-child > span:first-child { background: var(--ink); color: var(--cream); }
+html.sk [data-engine-pick="won"] > div:last-child > span:first-child { background: var(--sky); color: var(--ink); }
+html.sk [data-engine-pick="lost"] > div:last-child > span:first-child { background: var(--coral); color: var(--ink); }
+html.sk [data-engine-pick] > div:last-child > span:last-child { border: 0; background: none; font-weight: 600; color: var(--color-faint); }
+html.sk [data-engine-mark-slot] [data-team-mark], html.sk [data-engine-mark="letters"] { background: var(--pap); box-shadow: 0 0 0 2.5px var(--ink), 2px 2px 0 2.5px var(--ink); padding: 4px; }
+html.sk [data-engine-day] > h3, html.sk [data-engine-settled] > summary { font-family: var(--sk-display); font-weight: 400; font-size: 13px; letter-spacing: 0.06em; color: var(--ink); }
+html.sk [data-engine-picks] .glass > header button { border: 2px solid var(--ink); border-radius: 999px; background: var(--cell); box-shadow: 2px 2px 0 var(--ink); }
