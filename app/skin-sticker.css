@@ -799,3 +799,26 @@ html.sk [data-engine-picks] .glass > header button { border: 2px solid var(--ink
 html.sk [class*="text-amber-2"], html.sk [class*="text-violet-2"], html.sk [class*="text-violet-3"],
 html.sk [class*="text-sky-50"], html.sk [class*="text-sky-1"], html.sk [class*="text-sky-2"],
 html.sk [class*="text-indigo-2"], html.sk [class*="text-emerald-3"] { color: var(--color-text); }
+
+/* ---- Parlay Calc: the Pays panel and the Wins / Pays tiles are solid paper cards, not tinted glass */
+html.sk section:has(> [data-testid="calc-pays"]) {
+  background: var(--pap) !important;
+  border: var(--edge);
+  border-radius: 22px;
+  box-shadow: 5px 5px 0 var(--ink);
+  color: var(--ink);
+}
+html.sk section:has(> [data-testid="calc-pays"]) > div[aria-hidden] { display: none; }
+html.sk [data-testid="calc-pays"] { opacity: 1; color: var(--ink); }
+html.sk [data-testid="calc-pays"][class*="opacity-35"] { color: var(--color-faint); }
+html.sk section:has(> [data-testid="calc-pays"]) [class*="text-gold"] { color: var(--ink); }
+html.sk section:has(> [data-testid="calc-pays"]) [class*="bg-gold"] { background: var(--sun); border: 2px solid var(--ink); }
+html.sk section:has(> [data-testid="calc-pays"]) > div > div[class*="rounded"] { background-color: var(--cell); border: 2px solid var(--ink); }
+html.sk .desk-content [class*="bg-pos/[0.05]"], html.sk .desk-content [class*="bg-gold/[0.07]"] {
+  background: var(--pap);
+  border: var(--edge);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+}
+html.sk .desk-content [class*="bg-pos/[0.05]"] > div, html.sk .desk-content [class*="bg-gold/[0.07]"] > div { color: var(--ink); }
+html.sk .desk-content [class*="bg-pos/[0.05]"] > div.text-faint, html.sk .desk-content [class*="bg-gold/[0.07]"] > div.text-faint { color: var(--color-faint); }
