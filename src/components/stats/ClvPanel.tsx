@@ -27,7 +27,7 @@ const MKT_LABEL: Record<string, string> = {
   pitcher_outs: "Outs",
 };
 const MODE_LABEL: Record<string, string> = {
-  ev_gated: "EV-gated @ CZ",
+  ev_gated: "EV-gated @ DraftKings",
   dk_fd: "DK/FD basis",
   probability: "True probability",
   caesars_ev: "DraftKings EV",
@@ -139,7 +139,7 @@ export function ClvPanel() {
           </div>
           <div>
             <div className="font-sans text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">
-              Avg CLV · cents vs CZ close
+              Avg CLV · cents vs the book's close
             </div>
             <div className={`text-[22px] font-semibold ${cents.mean == null ? "text-faint" : cents.mean >= 0 ? "text-pos" : "text-neg"}`}>
               {signed(cents.mean, 1, "¢")}
@@ -161,9 +161,9 @@ export function ClvPanel() {
                   Fair pts
                 </th>
                 <th className="pb-2 text-right">±SE</th>
-                <th className="pb-2 text-right">n (CZ)</th>
+                <th className="pb-2 text-right">n (book)</th>
                 <th className="pb-2 text-right" title="Locked settlement-book price vs the last pre-pitch price at that book (DraftKings since 2026-09-17), in cents; positive = we beat the close">
-                  CZ cents
+                  book cents
                 </th>
               </tr>
             </thead>

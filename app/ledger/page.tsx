@@ -170,7 +170,7 @@ function LegLine({
         <span className="text-muted">· {l.prop}</span>
       </span>
       <span className="num flex shrink-0 items-center gap-2">
-        <span className="text-gold">{l.cz != null ? amSign(Number(l.cz)) : "no CZ price"}</span>
+        <span className="text-gold">{l.cz != null ? amSign(Number(l.cz)) : "no book price"}</span>
         {undecided && now && (
           <span className="text-[10px] font-bold text-live" title="Live from the official boxscore — updates every minute while the game is in progress">
             ● {nowLabel(now)}

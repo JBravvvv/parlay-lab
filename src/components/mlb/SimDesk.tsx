@@ -117,7 +117,7 @@ export function SimDesk({ rows }: { rows: SimMarketRow[] | null }) {
         </div>
 
         <div className="mt-2 text-[10.5px] text-faint">
-          F5 and team-total fair prices are the model alone — compare them to the CZ app before betting anything.
+          F5 and team-total fair prices are the model alone — compare them to the DraftKings app before betting anything.
           Display-only desk: these markets are not fed into parlays, the allocator, or the ledger. Informational only,
           not betting advice.
         </div>

@@ -204,7 +204,7 @@ function TicketCard({ gameInfo, filter, timeWindow, t, stake, kelly, grade, tag,
       className="num rounded-full border border-line-2 bg-surface-2 px-2 py-0.5 text-[10.5px] text-muted"
       title="Informational: EV at the DraftKings price, and the tax vs the DK/FD basis — you settle at DK, selection never sees it"
     >
-      @CZ {Number(t.czEv) >= 0 ? "+" : ""}{Number(t.czEv).toFixed(1)}% · tax {czTax >= 0 ? "+" : ""}{czTax.toFixed(1)}%
+      @book {Number(t.czEv) >= 0 ? "+" : ""}{Number(t.czEv).toFixed(1)}% · tax {czTax >= 0 ? "+" : ""}{czTax.toFixed(1)}%
     </span>
   );
   const hasDetail = true;
@@ -395,7 +395,7 @@ function BlockedPanel(props: { rows: BlockedRow[]; basisMode: boolean }) {
                   ? ` (small-sample market · consensus EV ${b.consEv != null ? b.consEv + "%" : "—"})`
                   : b.reason === "no_ind_consensus"
                     ? " (every book behind this fair is the settling book, or the line is one-sided)"
-                    : ` (CZ ${b.czEv != null ? b.czEv + "%" : "no quote"}) · no override`}
+                    : ` (book ${b.czEv != null ? b.czEv + "%" : "no quote"}) · no override`}
               </span>
             </span>
           </div>
@@ -1176,7 +1176,7 @@ function MlbBuilderPage() {
                   {slipCalc && slip.length >= 2 && (
                     <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-white/[0.05] pt-3">
                       <span className="num text-[13px] text-text">
-                        {fmtPct(slipCalc.p)} true · <span className="text-gold">{fmtAmerican(decToAm(slipCalc.dec))}</span> @ CZR
+                        {fmtPct(slipCalc.p)} true · <span className="text-gold">{fmtAmerican(decToAm(slipCalc.dec))}</span> @ DK
                       </span>
                       {slipCalc.fairDec && (
                         <span className="num text-[12px] text-muted">fair {fmtAmerican(decToAm(slipCalc.fairDec))}</span>

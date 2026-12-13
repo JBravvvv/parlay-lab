@@ -136,7 +136,7 @@ export function ProScoreboard({ entries }: { entries: LedgerEntry[] }) {
             <div className="num text-[10px] text-faint">{s.clvCovered}/{s.clvN} legs covered</div>
           </div>
           <div>
-            <div className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">Beat the CZ close</div>
+            <div className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted">Beat the book close</div>
             <div className="num text-[19px] font-bold text-text">{pct(s.beatClose)}</div>
             <div className="num text-[10px] text-faint">price better than closing price</div>
           </div>

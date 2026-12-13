@@ -236,7 +236,7 @@ export function GameMarketCard({
                   </button>
                 ) : (
                   <span className="flex h-8 w-[72px] shrink-0 items-center justify-center rounded-[8px] border border-dashed border-white/[0.06] text-[9.5px] text-faint">
-                    no CZ
+                    no DK
                   </span>
                 )}
               </div>

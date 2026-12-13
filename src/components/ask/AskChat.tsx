@@ -187,7 +187,7 @@ export function AskChat() {
     <>
       <button type="button" data-ask-chat-button aria-label="Ask Claude" aria-expanded={open} aria-controls="ask-chat" onClick={() => setOpen((v) => !v)}
         className="press fixed right-3 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-[#d97757]/60 bg-[#d97757] text-[20px] font-black leading-none text-white shadow-lg bottom-[calc(env(safe-area-inset-bottom)+92px)] md:bottom-5 md:right-5">
-        <span aria-hidden className={busy ? "animate-pulse" : ""}>✳</span>
+        <svg aria-hidden viewBox="0 0 24 24" width="22" height="22" className={busy ? "animate-pulse" : ""}><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg>
         {unread && <span data-ask-chat-unread aria-label="New answer" className="absolute -right-0.5 -top-0.5 h-3.5 w-3.5 rounded-full border-2 border-white bg-neg" />}
       </button>
       {open && (
@@ -196,7 +196,7 @@ export function AskChat() {
           <section id="ask-chat" role="dialog" aria-label="Ask Claude" data-ask-chat
             className="absolute inset-x-0 bottom-0 mx-auto flex max-h-[82dvh] min-h-[46dvh] w-full max-w-[520px] flex-col rounded-t-[22px] border border-white/[0.12] bg-surface pb-[env(safe-area-inset-bottom)] md:bottom-5 md:right-5 md:left-auto md:mx-0 md:max-h-[640px] md:rounded-[22px]">
             <header className="flex items-center gap-2 border-b border-white/[0.08] px-4 py-3">
-              <span aria-hidden className="text-[18px] leading-none text-[#d97757]">✳</span>
+              <span aria-hidden className="text-[#d97757]"><svg aria-hidden viewBox="0 0 24 24" width="22" height="22"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" /></svg></span>
               <div className="min-w-0 flex-1">
                 <h2 className="text-[15px] font-black leading-tight text-text">Ask Claude</h2>
                 <p className="text-[11px] leading-snug text-muted">Answered by the chat that built Parlay Lab, on your Mac.</p>

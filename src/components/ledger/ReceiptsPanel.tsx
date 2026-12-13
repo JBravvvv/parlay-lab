@@ -36,7 +36,7 @@ function ClvTable({ rows, label }: { rows: SegRow[]; label: string }) {
           <thead>
             <tr className="text-left text-[9.5px] uppercase tracking-wider text-faint">
               <th className="py-1 pr-2">Segment</th>
-              <th className="py-1 pr-2">CLV vs CZ close</th>
+              <th className="py-1 pr-2">CLV vs book close</th>
               <th className="py-1 pr-2">vs DK/FD close</th>
               <th className="py-1 pr-2">vs consensus fair</th>
               <th className="py-1">Sighted</th>
