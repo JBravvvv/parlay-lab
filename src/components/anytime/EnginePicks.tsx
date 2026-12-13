@@ -81,7 +81,7 @@ const CHIP = "inline-flex min-h-6 items-center rounded-full border border-white/
 function PickCard({ p, now, marks }: { p: CardPick; now: number; marks: MarksById | null }) {
   const settled = p.status !== "open";
   return (
-    <li className="rounded-[14px] border border-white/[0.09] bg-surface-2 p-3" data-engine-pick={p.status}>
+    <li className="rounded-[14px] border border-white/[0.09] bg-surface-2 p-3" data-engine-pick={p.status} data-engine-market={p.market}>
       <div className="flex items-center gap-3">
         <span className="flex w-[52px] shrink-0 justify-center" data-engine-mark-slot>
           <Mark p={p} marks={marks} />
