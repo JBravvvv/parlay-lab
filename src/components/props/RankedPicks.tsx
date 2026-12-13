@@ -2,7 +2,7 @@
 import { useSessionRef, useSessionState } from "@/lib/use-session-state";
 import { defaultMarkets, scopedMarkets } from "@/lib/market-scope";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { ALL_DAY, slateTimeBounds, type GameTimeWindow } from "@/lib/game-time-window";
 import { PickContext, type PickContextRef } from "./PickContext";
 import { CrossMark } from "./CrossMark";
@@ -60,6 +60,8 @@ export type RankedPick<P> = {
   leg: P;
   /** the mark on the left: PlayerMark / TeamMark / TeamAvatar, rendered by the desk */
   mark: ReactNode;
+  /** the pick's team colour ("#RRGGBB") for the row's stripe; absent = bet-type colour */
+  accent?: string | null;
   /** the desk's hit-rate chip for this line, if it has one */
   hit?: ReactNode;
   /** the bet % / money % chip, if the desk has a split for this side */
@@ -326,7 +328,7 @@ export function RankedPicks<P>({
           {visible.map((p, idx) => {
             const sel = isSel(p.id);
             return (
-              <div key={p.id} data-ranked-pick={p.id} data-pick-market={p.market} data-grade={p.grade ?? ""} className="flex items-center gap-2 border-t border-white/[0.04] py-1">
+              <div key={p.id} data-ranked-pick={p.id} data-pick-market={p.market} data-grade={p.grade ?? ""} style={p.accent ? ({ "--pick-accent": p.accent } as CSSProperties) : undefined} className="flex items-center gap-2 border-t border-white/[0.04] py-1">
                 <span className="num w-5 shrink-0 text-right text-[9.5px] text-faint">{idx + 1}</span>
                 {p.mark}
                 <div className="min-w-0 flex-1 leading-none">

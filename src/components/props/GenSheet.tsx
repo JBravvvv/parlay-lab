@@ -428,6 +428,7 @@ function Slot<P>({
   hitWindow,
   renderMark,
   renderName,
+  accent,
   onTogglePin,
   onExclude,
   excluded = false,
@@ -445,6 +446,8 @@ function Slot<P>({
   hitWindow?: number;
   renderMark: SlotPart<P>;
   renderName: SlotPart<P>;
+  /** the leg's team colour ("#RRGGBB") for the card's stripe; absent = the stripe keeps its bet-type colour */
+  accent?: string | null;
   onTogglePin: (slot: number) => void;
   onExclude?: (slot: number) => void;
   excluded?: boolean;
@@ -482,7 +485,7 @@ function Slot<P>({
       data-pick-market={l.market} className={`gen-player-card flex min-h-9 items-center gap-1.5 border-t border-white/[0.04] py-0.5 sm:min-h-[44px] sm:gap-2 ${
         outOfBand ? "border-l-2 border-l-gold pl-1.5" : ""
       }${onGrab ? " cursor-grab select-none [-webkit-touch-callout:none]" : ""}${reel ? " relative" : ""}${landMs != null ? " gen-slot-reeling" : ""}`}
-      style={landMs != null ? ({ "--land": `${landMs}ms` } as CSSProperties) : undefined}
+      style={landMs != null || accent ? ({ ...(landMs != null ? { "--land": `${landMs}ms` } : null), ...(accent ? { "--pick-accent": accent } : null) } as CSSProperties) : undefined}
     >
       {reel}
       {/* THE EXCLUDE ✕ SITS AT THE FAR LEFT (2026-09-26, Josh: "Need to move 'x' button from right below 'lock' now
@@ -617,6 +620,7 @@ export function GenSheet<P>({
   positionsLoading = false,
   pool,
   renderMark = mlbMark,
+  accentOf,
   renderName = mlbName,
   spec,
   onSpec,
@@ -660,6 +664,8 @@ export function GenSheet<P>({
   /** the player disc for a slot — the page passes the headshot it already resolved; the football
       desk passes its own mark. This sheet never calls useHeadshots itself. */
   renderMark?: SlotPart<P>;
+  /** a leg's team colour for its stripe (Josh 2026-12-13: "should be color coded to the team they're on") */
+  accentOf?: (leg: P) => string | null;
   /** the player name for a slot — tappable on MLB (the profile sheet), plain text on football */
   renderName?: SlotPart<P>;
   spec: GenSpec;
@@ -1160,6 +1166,7 @@ export function GenSheet<P>({
                     onMove={onMove}
                     onGrab={drag.grab?.(i)}
                     l={l}
+                    accent={accentOf?.(l.leg)}
                     pinned={spec.pinned[i] === l.id}
                     outOfBand={outside.has(l.id)}
                     hitWindow={showHitRate ? hitWindow : undefined}
@@ -1237,6 +1244,7 @@ export function GenSheet<P>({
                         i={i}
                         count={spec.legs}
                         l={leg}
+                        accent={accentOf?.(leg.leg)}
                         pinned
                         outOfBand={false}
                         hitWindow={showHitRate ? hitWindow : undefined}

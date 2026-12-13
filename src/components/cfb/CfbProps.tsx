@@ -19,7 +19,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCfbDesk } from "@/components/cfb/CfbBuilder";
 import { addCfbLeg, CfbSlip, type CfbSlipLeg } from "@/components/cfb/CfbSlip";
-import { PairMark, PlayerMark, TeamMark } from "@/components/cfb/TeamMark";
+import { PairMark, PlayerMark, TeamMark, teamHex } from "@/components/cfb/TeamMark";
 import { DateRail } from "@/components/games/DateRail";
 import { Reveal } from "@/components/motion/Reveal";
 import { GenSheet } from "@/components/props/GenSheet";
@@ -1052,6 +1052,7 @@ export function CfbProps() {
           book: leg.book,
           started: false,
           leg,
+          accent: teamHex(leg.team?.color),
           mark: leg.pair ? <PairMark away={leg.pair.away} home={leg.pair.home} size="sm" /> : leg.team ? <TeamMark team={leg.team} size="sm" showAbbr={false} /> : null,
           splits: <SplitsChip split={isH1Market(row.market) ? null : sideSplit(gs, row.market, row.side)} compact />,
         });
@@ -1073,6 +1074,7 @@ export function CfbProps() {
         src: l.src,
         started: l.started,
         leg: l.leg,
+        accent: teamHex(l.leg.team?.color),
         mark: <PlayerMark teamIds={l.leg.imageTeamIds} player={l.leg.player ?? null} headshot={l.leg.headshot ?? null} team={l.leg.team ?? null} pos={l.leg.pos ?? null} size="sm" />,
         /* the pool stamps the row's price-implied lean (never a bet count) — the pick's own side */
         splits: l.lean ? <LeanChip lean={l.lean} side={l.side} compact /> : undefined,
@@ -1129,6 +1131,7 @@ export function CfbProps() {
         positions={FOOTBALL_POSITIONS}
         positionsLoading={roster.pending}
         pool={gen.pool}
+        accentOf={(leg) => teamHex(leg.team?.color)}
         renderMark={({ leg }) => (
           leg.pair ? <PairMark {...leg.pair} size="md" /> : <PlayerMark
             teamIds={leg.imageTeamIds}
