@@ -27,7 +27,7 @@ html.sk {
   --tang: #ffae64; /* 20% lighter, Josh 2026-12-13; was #ff9a3d */
   --cer: #61c0ed; /* 20% lighter, Josh 2026-12-13; was #3ab0e8 */
   --cobalt: #566fff; /* 20% lighter, Josh 2026-12-13; was #2c4bff */
-  --field: #75c8ef;
+  --field: #61c0ed;
   --on-field: var(--ink);
   --on-field-soft: rgb(21 18 15 / 0.78);
   --pick: var(--sun);
@@ -68,21 +68,21 @@ html.sk {
   transition: background-color 0.25s;
 }
 
-/* ---- the colour field per page: each is its tab colour 30% lighter (Josh 2026-12-13); the already-pale ones are untouched */
-html.sk:has(main[data-desk-page^="/board"]) { --field: #6b81ff; --on-field: #ffffff; --on-field-soft: rgb(255 255 255 / 0.86); }
-html.sk:has(main[data-desk-page^="/props"]) { --field: #ff8c72; }
-html.sk:has(main[data-desk-page^="/builder"]) { --field: #ffde6d; --pick: var(--coral); }
-html.sk:has(main[data-desk-page^="/stats"]) { --field: #c3aeff; }
-html.sk:has(main[data-desk-page^="/ledger"]) { --field: #ffb877; }
-html.sk:has(main[data-desk-page^="/taken"]) { --field: #ffb877; }
-html.sk:has(main[data-desk-page^="/sharp"]) { --field: #ffad97; }
+/* ---- the colour field per page: each is its tab colour 20% lighter (Josh 2026-12-13: tried 30%, settled on 20%); the already-pale ones are untouched */
+html.sk:has(main[data-desk-page^="/board"]) { --field: #566fff; --on-field: #ffffff; --on-field-soft: rgb(255 255 255 / 0.86); }
+html.sk:has(main[data-desk-page^="/props"]) { --field: #ff7b5e; }
+html.sk:has(main[data-desk-page^="/builder"]) { --field: #ffd958; --pick: var(--coral); }
+html.sk:has(main[data-desk-page^="/stats"]) { --field: #baa2ff; }
+html.sk:has(main[data-desk-page^="/ledger"]) { --field: #ffae64; }
+html.sk:has(main[data-desk-page^="/taken"]) { --field: #ffae64; }
+html.sk:has(main[data-desk-page^="/sharp"]) { --field: #ffa189; }
 html.sk:has(main[data-desk-page^="/simulator"]) { --field: #8fd0ff; }
 html.sk:has(main[data-desk-page^="/calc"]) { --field: #c9b8ff; }
-html.sk:has(main[data-desk-page^="/ballpark"]) { --field: #f7cd90; }
+html.sk:has(main[data-desk-page^="/ballpark"]) { --field: #f6c680; }
 html.sk:has(main[data-desk-page^="/settings"]) { --field: #cfc8b8; }
-html.sk:has(main[data-desk-page^="/season"]) { --field: #c3aeff; }
-html.sk:has(main[data-desk-page^="/anytime"]) { --field: #ffde6d; --pick: var(--coral); }
-html.sk:has(main[data-desk-page^="/first-sunday-six"]) { --field: #ff8c72; }
+html.sk:has(main[data-desk-page^="/season"]) { --field: #baa2ff; }
+html.sk:has(main[data-desk-page^="/anytime"]) { --field: #ffd958; --pick: var(--coral); }
+html.sk:has(main[data-desk-page^="/first-sunday-six"]) { --field: #ff7b5e; }
 
 html.sk body { color: var(--ink); font-family: var(--font-geist-sans); }
 html.sk body::before {
