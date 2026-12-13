@@ -794,3 +794,8 @@ html.sk [data-engine-pick] > div:last-child > span:last-child { border: 0; backg
 html.sk [data-engine-mark-slot] [data-team-mark], html.sk [data-engine-mark="letters"] { background: var(--pap); box-shadow: 0 0 0 2.5px var(--ink), 2px 2px 0 2.5px var(--ink); padding: 4px; }
 html.sk [data-engine-day] > h3, html.sk [data-engine-settled] > summary { font-family: var(--sk-display); font-weight: 400; font-size: 13px; letter-spacing: 0.06em; color: var(--ink); }
 html.sk [data-engine-picks] .glass > header button { border: 2px solid var(--ink); border-radius: 999px; background: var(--cell); box-shadow: 2px 2px 0 var(--ink); }
+
+/* ---- pale Tailwind palette text (written for the dark desk) reads as ink on paper, on-field colour on a field */
+html.sk [class*="text-amber-2"], html.sk [class*="text-violet-2"], html.sk [class*="text-violet-3"],
+html.sk [class*="text-sky-50"], html.sk [class*="text-sky-1"], html.sk [class*="text-sky-2"],
+html.sk [class*="text-indigo-2"], html.sk [class*="text-emerald-3"] { color: var(--color-text); }
