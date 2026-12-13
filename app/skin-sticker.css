@@ -866,3 +866,4 @@ html.sk [data-engine-day] > h3 {
   padding: 6px 13px; margin: 4px 0 10px; transform: rotate(-1.5deg); font-size: 13px;
 }
 html.sk [data-engine-bet] { background: color-mix(in srgb, var(--pick-accent, var(--sun)) 22%, var(--cell)); }
+html.sk [data-engine-group] { align-self: start; }
