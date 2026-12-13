@@ -103,9 +103,21 @@ function Brand() {
   return (
     // the wordmark goes to the Games desk, never the landing (Josh, 2026-09-18: "Clicking Parlay Lab logo in top left brings up this page for some reason … It should never bring this up")
     <Link replace href="/games" className="flex items-baseline gap-0.5 select-none">
-      <span className="text-[14px] font-bold tracking-tight text-text md:text-[15px]">PARLAY</span>
-      <span className="text-gradient text-[14px] font-bold md:text-[15px]">//</span>
-      <span className="text-[14px] font-bold tracking-tight text-text md:text-[15px]">LAB</span>
+      {/* sticker look (2026-12-12): the football mascot + a Bowlby wordmark; hidden in the classic look */}
+      <span className="sk-only sk-brand">
+        <svg className="sk-mascot" viewBox="0 0 100 100" aria-hidden="true">
+          <ellipse cx="50" cy="50" rx="43" ry="31" fill="#B5612A" stroke="#15120F" strokeWidth="5" transform="rotate(-18 50 50)" />
+          <path d="M28 30q22-12 46 4" fill="none" stroke="#FFFAEB" strokeWidth="4" strokeLinecap="round" />
+          <rect x="22" y="40" width="25" height="16" rx="6" fill="#15120F" />
+          <rect x="52" y="36" width="25" height="16" rx="6" fill="#15120F" />
+          <path d="M47 46l5-2M28 45l6-2M58 41l6-2" stroke="#fff" strokeWidth="3" strokeLinecap="round" />
+          <path d="M40 66q12 7 24-3" fill="none" stroke="#15120F" strokeWidth="5" strokeLinecap="round" />
+        </svg>
+        <span className="sk-word">Parlay<br />Lab</span>
+      </span>
+      <span className="sk-hide text-[14px] font-bold tracking-tight text-text md:text-[15px]">PARLAY</span>
+      <span className="sk-hide text-gradient text-[14px] font-bold md:text-[15px]">//</span>
+      <span className="sk-hide text-[14px] font-bold tracking-tight text-text md:text-[15px]">LAB</span>
     </Link>
   );
 }
