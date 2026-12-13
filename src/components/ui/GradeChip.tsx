@@ -22,7 +22,7 @@ export function GradeChip({ grade, basis }: { grade: Grade | null; basis: string
   if (!grade) return <span className="text-faint">—</span>;
   return (
     <span
-      data-grade={grade}
+      data-pl-grade={grade}
       className={`pl-grade inline-flex h-6 w-6 items-center justify-center rounded-full border text-[11px] font-bold ${STYLE[grade]}`}
       title={`Tier ${grade} on ${basis} · fixed cutoffs: S ≥ +6, A ≥ +3, B ≥ +1, C ≥ −1 (about fair), D ≥ −3, F below −3 · a label on the engine's own number, not a prediction`}
     >
