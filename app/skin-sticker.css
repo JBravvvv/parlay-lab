@@ -831,7 +831,10 @@ html.sk [data-engine-group] > details > ul > [data-engine-pick] { box-shadow: no
 html.sk [data-engine-group] [data-engine-group-arrow] { color: var(--ink); }
 
 /* Ask Claude: the text thread on every page (2026-12-13) */
-html.sk [data-ask-chat-button] { background: var(--ink); color: var(--pap); border: 3px solid var(--ink); box-shadow: 3px 3px 0 rgba(0,0,0,.35); }
+/* Claude orange, like the Claude mark (Josh, 2026-12-13) */
+html.sk [data-ask-chat-button] { background: #d97757; color: #fff; border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); }
+html.sk [data-ask-chat] header > span[aria-hidden] { color: #d97757; }
+html.sk [data-ask-chat] button[type="submit"] { background: #d97757; color: #fff; border: 2px solid var(--ink); }
 html.sk [data-ask-chat] { background: var(--pap); border: var(--edge); color: var(--ink); box-shadow: 0 -6px 0 var(--ink); }
 html.sk [data-ask-chat] header, html.sk [data-ask-chat] form { border-color: var(--ink); }
 html.sk [data-ask-chat] h2 { font-family: var(--font-display, inherit); color: var(--ink); }
@@ -840,5 +843,4 @@ html.sk [data-ask-chat] [data-ask-turn="claude"] > div, html.sk [data-ask-chat] 
 html.sk [data-ask-chat] [data-ask-chat-setup] { background: var(--sun); border: 2px solid var(--ink); color: var(--ink); }
 html.sk [data-ask-chat] textarea { background: #fff; border: 2px solid var(--ink); color: var(--ink); }
 html.sk [data-ask-chat] textarea::placeholder { color: rgba(0,0,0,.45); }
-html.sk [data-ask-chat] button[type="submit"] { background: var(--ink); color: var(--pap); }
 html.sk [data-ask-chat] header > button { border: 2px solid var(--ink); color: var(--ink); background: transparent; }
