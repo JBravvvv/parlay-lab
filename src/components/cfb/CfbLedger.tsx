@@ -1,4 +1,5 @@
 "use client";
+import { StickerHero } from "@/components/sticker/StickerHero";
 import { useSessionState } from "@/lib/use-session-state";
 
 import { LabelWithPos } from "@/components/player/PosTag";
@@ -905,6 +906,11 @@ export function CfbLedger() {
 
   return (
     <div className="ledger-workspace space-y-4">
+      <StickerHero
+        eyebrow={`Ledger · ${L.short}`}
+        headline={s.w + s.l + s.push === 0 ? "No settled bets yet." : `${record} so far. ${fmtMoneyExact(s.pl)} net.`}
+        tiles={[{ value: record, label: "record" }, { value: fmtMoneyExact(s.pl), label: "net P/L" }, { value: roiPct(s.roi), label: "ROI" }]}
+      />
       <CfbSyncChip />
 
       {(open || importMsg) && (

@@ -4,6 +4,7 @@ import { AskClaudeUsage } from "@/components/anytime/AskClaude";
 import { AskClaudePair } from "@/components/anytime/AskClaudeInline";
 import { useEffect, useState } from "react";
 import {useVerticalDensity} from "@/lib/vertical-density";
+import { DEFAULT_SKIN, readSkin, setSkin, type Skin } from "@/lib/skin";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { Panel } from "@/components/ui/Panel";
 import { Pill } from "@/components/ui/Pill";
@@ -16,9 +17,17 @@ import { useSport } from "@/lib/sport";
 import { CfbBankPanel } from "@/components/cfb/CfbBankPanel";
 import { NflBankPanel } from "@/components/nfl/NflBankPanel";
 
+function LookRow(){
+ /* the look is a per-device choice kept in localStorage; read after mount so the server and first paint agree */
+ const [skin,setLook]=useState<Skin>(DEFAULT_SKIN);
+ useEffect(()=>setLook(readSkin()),[]);
+ const pick=(v:Skin)=>{setSkin(v);setLook(v);};
+ return <Row label="Look"><span className="flex flex-wrap items-center gap-2" data-look-switch={skin}><Pill aria-pressed={skin==="sticker"} variant={skin==="sticker"?"primary":"ghost"} onClick={()=>pick("sticker")}>Sticker</Pill><Pill aria-pressed={skin==="classic"} variant={skin==="classic"?"primary":"ghost"} onClick={()=>pick("classic")}>Classic</Pill><span className="text-[11px] text-muted">Sticker is the new colourful look. Classic is the earlier dark look. Saved on this device only.</span></span></Row>;
+}
+
 function DisplaySettings(){
  const [mode,choose]=useVerticalDensity();
- return <Panel title="Display"><Row label="Page density"><select aria-label="Vertical density" value={mode} onChange={e=>choose(e.target.value)} className="min-h-9 rounded-lg border border-white/10 bg-surface-2 px-3 text-[13px] font-bold text-text"><option value="compact">Compact</option><option value="half">50% height</option><option value="full">100% height</option></select><p className="mt-1 text-[11px] text-muted">Saves automatically for all sports on this device.</p></Row></Panel>;
+ return <Panel title="Display"><LookRow/><Row label="Page density"><select aria-label="Vertical density" value={mode} onChange={e=>choose(e.target.value)} className="min-h-9 rounded-lg border border-white/10 bg-surface-2 px-3 text-[13px] font-bold text-text"><option value="compact">Compact</option><option value="half">50% height</option><option value="full">100% height</option></select><p className="mt-1 text-[11px] text-muted">Saves automatically for all sports on this device.</p></Row></Panel>;
 }
 
 /* Selection mode + calibration kill switch (calibration spec Update 1 / 3D) */
