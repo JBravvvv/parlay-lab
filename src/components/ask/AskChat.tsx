@@ -212,12 +212,12 @@ export function AskChat() {
               {paired === false && (
                 <p className="rounded-[14px] border border-white/[0.1] bg-surface-2 px-3 py-2.5 text-[12.5px] leading-snug text-text" data-ask-chat-setup="pair">
                   This device is not connected to your Claude chat yet. Open{" "}
-                  <Link href="/settings" onClick={() => setOpen(false)} className="font-bold underline">Settings, Ask Claude</Link>, make a pairing code, and give that code to the Parlay Lab chat on your Mac once.
+                  <Link href="/settings" replace onClick={() => setOpen(false)} className="font-bold underline">Settings, Ask Claude</Link>, make a pairing code, and give that code to the Parlay Lab chat on your Mac once.
                 </p>
               )}
               {paired === true && !hasSync && (
                 <p className="rounded-[14px] border border-white/[0.1] bg-surface-2 px-3 py-2.5 text-[12.5px] leading-snug text-text" data-ask-chat-setup="sync">
-                  Enter your sync phrase in <Link href="/settings" onClick={() => setOpen(false)} className="font-bold underline">Settings</Link> first. Ask Claude is for the owner only.
+                  Enter your sync phrase in <Link href="/settings" replace onClick={() => setOpen(false)} className="font-bold underline">Settings</Link> first. Ask Claude is for the owner only.
                 </p>
               )}
               {turns.map((t, i) =>

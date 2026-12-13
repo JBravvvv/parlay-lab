@@ -3942,6 +3942,7 @@ guard fails if any doc is missing or listed without a description.
 
 | doc | what it holds |
 |---|---|
+| `ask-claude-chat.md` | The Ask Claude text thread on every page: how a typed question travels through the mailbox to the chat on the Mac, limits, the listener scripts, what it never does. |
 | `september-19-phases.md` | September 19 seventeen-request phase map, implemented generator changes, validation limits and remaining work |
 | `cfb-desk.md` | the College Football desk reference: model constants, pricing pipeline, team-alias table, card and fun-parlay rules, player props and the picks / parlay tiers (live window, carried rows), the iOS freeze fix, the props quota cap, the Caesars-grammar UI primitives, every separate key/route/store, tests and fixtures, known dev-only behaviours |
 | `nfl-desk.md` | the NFL desk reference (2026-09-08): `NFL_PAPER` $350 core / $25 fun since 2026-09-10, `NFL_RULES` $50 max and 3–10 tickets, `NFL_MODEL` σ 13.5 / HFA 2.0, the shared football engine behind `LeagueConfig` + `LeagueContext`, every `pl_nfl_*` / `pl:nfl:*` key, the four `/api/nfl*` routes, the scheduler forward, cron coverage (London 13:30Z gap), the Season Lab cut, the unmeasured props credit figure |
