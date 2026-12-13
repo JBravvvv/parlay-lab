@@ -119,7 +119,7 @@ function PickCard({ p, now, marks }: { p: CardPick; now: number; marks: MarksByI
 
 const LIST = "grid gap-2 md:grid-cols-2";
 
-export function EnginePicksView({ sport, load, now, marks = null, onRefresh, hero = false, grouped = false }: { sport: CardSport; load: Load; now: number; marks?: MarksById | null; onRefresh?: () => void; /** sticker look: the card's own counts as the page headline (The Card page only) */ hero?: boolean; /** the Ledger: a day's picks on one team fold into one closed row */ grouped?: boolean }) {
+export function EnginePicksView({ sport, load, now, marks = null, onRefresh, hero = false, grouped = false }: { sport: CardSport; load: Load; now: number; marks?: MarksById | null; onRefresh?: () => void; /** sticker look: the card's own counts as the page headline (The Card page only) */ hero?: boolean; /** the card pages (Ledger, and The Card since Josh's "also add the team dropdowns to the card too"): a day's picks on one team fold into one closed row */ grouped?: boolean }) {
   const name = SPORT_META[sport].short;
   const card: EngineCard | null = load.kind === "ready" ? engineCard(load.rows, sport, now) : null;
   const title = card ? `Locked picks · ${name} · ${card.open} open · ${card.atRiskText} staked` : `Locked picks · ${name}`;
@@ -223,7 +223,7 @@ export function EnginePicks({ sport }: { sport: CardSport }) {
   /* sticker look: The Card page leads with the card's own counts as its headline */
   const path = usePathname() ?? "";
   const hero = path.startsWith("/builder");
-  const grouped = path.startsWith("/ledger");
+  const grouped = isCardPath(path);
   const [load, setLoad] = useState<Load>({ kind: "loading" });
   const [now, setNow] = useState(() => Date.now());
   const read = useCallback(async () => {

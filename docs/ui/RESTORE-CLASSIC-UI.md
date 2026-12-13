@@ -128,7 +128,7 @@ the `.txt` copy as the reference for what the classic code looked like.
 **Known non-look changes made after the redesign (keep these when restoring):**
 
 - 2026-12-13, `src/components/anytime/EnginePicks.tsx`: the Ledger folds a day's picks on one team into one closed
-  row (`grouped` prop, `PickGroups` import, `const grouped = path.startsWith("/ledger")`). This is a feature, not part
+  row (`grouped` prop, `PickGroups` import, `const grouped = isCardPath(path)`, so the Ledger and The Card). This is a feature, not part
   of the look, and works in both looks. Its other files (`src/components/anytime/PickGroups.tsx`, `groupPicks` in
   `src/lib/anytime/card.ts`, `tests/ledger-team-groups.test.tsx`) are not in the restore list; leave them alone. If
   you copy the classic `EnginePicks.tsx` back whole, the Ledger goes back to one card per pick: re-add those three
