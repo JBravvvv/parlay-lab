@@ -1,4 +1,5 @@
 "use client";
+import { StickerHero, countWord, plural } from "@/components/sticker/StickerHero";
 import { useSessionState } from "@/lib/use-session-state";
 import { LabelWithPos, PosTag } from "@/components/player/PosTag";
 import { shownFootballPosition, useRosterPositions } from "@/lib/football/useRosterPositions";
@@ -625,6 +626,11 @@ export function CfbPicksBoard({promotionOnly=false,parlaysOnly=false}:{promotion
 
   return (
     <div className="space-y-3">
+      <StickerHero
+        eyebrow={`Board · ${L.short}`}
+        headline={picks ? (all.length === 0 ? "Nothing priced yet." : `${all.length} ${plural(all.length, "pick")} priced. ${countWord(plusEv.length)} +EV.`) : "Pricing the board."}
+        tiles={picks ? [{ value: all.length, label: "picks priced" }, { value: plusEv.length, label: `+EV at ${selectedBook}` }, { value: selectedBook, label: "your book" }] : undefined}
+      />
       <DateRail dates={rail} date={date} today={today} onPick={pick} />
       <div className="board-pulse md:hidden" aria-label="Board summary">
         <span><b>{picks ? all.length : "—"}</b> picks</span>

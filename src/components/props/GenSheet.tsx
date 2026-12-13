@@ -1,4 +1,5 @@
 "use client";
+import { StickerHero, countWord, plural } from "@/components/sticker/StickerHero";
 import { useSessionState } from "@/lib/use-session-state";
 import { ALL_MARKETS } from "@/lib/cross-sport";
 
@@ -860,7 +861,14 @@ export function GenSheet<P>({
     );
   }
 
+  const heroOdds = calc ? `${calc.am > 0 ? "+" : ""}${Math.round(calc.am)}` : null;
   return (
+    <>
+    <StickerHero
+      eyebrow="Parlay Builder"
+      headline={ticket && heroOdds ? `${countWord(ticket.legs.length)} ${plural(ticket.legs.length, "leg")}. ${heroOdds}.` : "Build a parlay."}
+      tiles={[{ value: ticket ? ticket.legs.length : "—", label: "legs" }, { value: heroOdds ?? "—", label: "combined odds" }, { value: counts.inBand, label: "legs in band" }]}
+    />
     <section data-testid="props-gen" style={{ backgroundColor: "rgba(24,29,36,0.96)" }} className="gen-studio glass @container mb-3 overflow-hidden border border-pos/25 shadow-[0_12px_50px_-25px_rgba(58,176,232,0.35)]">
       <button
         type="button"
@@ -1296,6 +1304,7 @@ export function GenSheet<P>({
         </div>
       )}
     </section>
+    </>
   );
 }
 
